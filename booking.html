@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Request a service visit | Joseph Torres</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f1e9; color: #173c36; font: 1.05rem/1.55 system-ui, sans-serif }
+main { max-width: 40rem; margin: 8vh auto; padding: 1.5rem }
+header { border-bottom: 2px solid #173c36; padding-bottom: .8rem }
+h1 { font: 500 clamp(2.4rem, 8vw, 4rem)/1.05 Georgia, serif; margin-bottom: 1rem }
+label { display: block; margin: 1rem 0 .3rem; font-weight: 600 }
+select, button { padding: .75rem; border-radius: .3rem; font: inherit }
+select { width: 100%; background: white; color: inherit }
+button { margin-top: 1.2rem; background: #173c36; color: white; border: 0; cursor: pointer }
+output { display: block; margin-top: 1.5rem; font-weight: 600 }
+</style></head>
+<body><main><header>Joseph Torres · Portfolio demo</header>
+<h1>Request a service visit</h1>
+<p>Try a sample request for a fictional home-service company. All selections stay on this page.</p>
+<form id="request">
+<label for="service">Service</label>
+<select id="service"><option>Heating tune-up</option><option>Cooling inspection</option><option>Air filter replacement</option></select>
+<label for="window">Preferred visit window</label>
+<select id="window"><option>Monday morning</option><option>Tuesday afternoon</option><option>Thursday morning</option></select>
+<button>Preview request</button>
+</form>
+<output id="summary" aria-live="polite"></output>
+</main><script>
+const form = document.querySelector('#request');
+const summary = document.querySelector('#summary');
+form.addEventListener('change', () => { summary.textContent = ''; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const service = document.querySelector('#service').value;
+  const windowChoice = document.querySelector('#window').value;
+  summary.textContent = service + ' requested for ' + windowChoice + '. Demo confirmation only.';
+});
+</script></body></html>
