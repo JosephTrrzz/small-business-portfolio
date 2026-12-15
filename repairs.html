@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Track a repair | Joseph Torres</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f1e9; color: #173c36; font: 1.05rem/1.55 system-ui, sans-serif }
+main { max-width: 40rem; margin: 8vh auto; padding: 1.5rem }
+header { border-bottom: 2px solid #173c36; padding-bottom: .8rem }
+h1 { font: 500 clamp(2.4rem, 8vw, 4rem)/1.05 Georgia, serif; margin-bottom: 1rem }
+label { display: block; margin: 1rem 0 .3rem; font-weight: 600 }
+select, button { padding: .75rem; border-radius: .3rem; font: inherit }
+select { width: 100%; background: white; color: inherit }
+button { margin-top: 1.2rem; background: #173c36; color: white; border: 0; cursor: pointer }
+output { display: block; margin-top: 1.5rem; font-weight: 600 }
+</style></head>
+<body><main><header>Joseph Torres · Portfolio demo</header>
+<h1>Track a repair</h1>
+<p>Walk through both sides of a fictional maintenance request. Refresh to start over.</p>
+<section><h2>Tenant view</h2>
+<label for="repair">Repair to report</label>
+<select id="repair"><option>Leaking faucet</option><option>Loose cabinet handle</option></select>
+<button id="report">Report repair</button>
+<output id="status" aria-live="polite"></output></section>
+<section id="manager" hidden><h2>Landlord view</h2>
+<label for="stage">Update repair status</label>
+<select id="stage"><option>Received</option><option>Scheduling fix</option><option>In progress</option><option>Complete</option></select>
+<button id="update">Save status</button></section>
+</main><script>
+const repair = document.querySelector('#repair');
+const stage = document.querySelector('#stage');
+const showStatus = () => {
+  document.querySelector('#status').textContent = repair.value + ' — ' + stage.value;
+};
+document.querySelector('#report').addEventListener('click', event => {
+  repair.disabled = true;
+  event.currentTarget.hidden = true;
+  document.querySelector('#manager').hidden = false;
+  showStatus();
+});
+document.querySelector('#update').addEventListener('click', showStatus);
+</script></body></html>
